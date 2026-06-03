@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥃 深夜心情酒館 🥃</title>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-blue: #00f0ff;
+            --neon-purple: #7928ca;
+        }
+
+        body {
+            background-color: #0b0b0d;
+            color: #e2e8f0;
+            font-family: 'PingFang TC', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        /* 全域微醺晃動特效：啟動時讓整個背景微微晃動 */
+        .tipsy-effect {
+            animation: tipsy 4s ease-in-out infinite;
+        }
+
+        @keyframes tipsy {
+            0%, 100% { transform: rotate(0deg) translate(0, 0); filter: blur(0px); }
+            33% { transform: rotate(0.5deg) translate(2px, 1px); filter: blur(0.3px); }
+            66% { transform: rotate(-0.5deg) translate(-1px, 2px); filter: blur(0px); }
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(30, 30, 36, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 0, 127, 0.2);
+            text-align: center;
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* 霓虹燈閃爍效果 */
+        h1 {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+            animation: neonFlicker 3s infinite alternate;
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-purple);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+                color: #555;
+            }
+        }
+
+        /* 選項優化 */
+        .option-group { text-align: left; margin: 30px 0; }
+        .option {
+            background: rgba(42, 42, 53, 0.6);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            border-color: var(--neon-blue);
+            background: rgba(42, 42, 53, 0.9);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+        .option input { margin-right: 15px; transform: scale(1.3); accent-color: var(--neon-blue); }
+
+        /* 按鈕設計 */
+        .btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            border: none;
+            padding: 15px 24px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            box-shadow: 0 0 20px var(--neon-pink);
+            transform: translateY(-2px);
+        }
+        .btn:active { transform: translateY(1px); }
+
+        /* 結果頁面與插圖樣式 */
+        .hidden { display: none; }
+        
+        .cocktail-display {
+            margin: 20px auto;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 插圖微醺晃動（液體感） */
+        .cocktail-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        #result {
+            background: rgba(20, 20, 25, 0.9);
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 20px;
+            border-left: 4px solid var(--neon-blue);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            text-align: left;
+        }
+        .cocktail-title {
+            color: var(--neon-blue);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+
+        /* 搖動過場動畫 */
+        #shaking {
+            font-size: 40px;
+            margin: 40px 0;
+            animation: hardShake 0.1s infinite alternate;
+        }
+        @keyframes hardShake {
+            0% { transform: translate(3px, 5px) rotate(2deg); }
+            100% { transform: translate(-3px, -5px) rotate(-2deg); }
+        }
+    </style>
+</head>
+<body class="tipsy-effect">
+
+<div class="container">
+    <div id="game-page">
+        <h1>🥃 深夜心情酒館</h1>
+        <p style="color: #94a3b8; font-size: 14px;">今晚，把你的理智線餘額交給調酒師。</p>
+        
+        <div class="option-group">
+            <label class="option"><input type="checkbox" name="symptom" value="1"> 看到主管傳「在嗎？」會心悸</label>
+            <label class="option"><input type="checkbox" name="symptom" value="2"> 稿子改了N版，最後說第一版好</label>
+            <label class="option"><input type="checkbox" name="symptom" value="3"> 被雷隊友甩鍋或遇到伸手牌同事</label>
+            <label class="option"><input type="checkbox" name="symptom" value="4"> 開了一整天毫無結論的無效會議</label>
+        </div>
+        
+        <button class="btn" onclick="mixCocktail()">開始調配我的特調</button>
+    </div>
+
+    <div id="loading-page" class="hidden">
+        <div id="shaking">🫨</div>
+        <p style="color: var(--neon-pink); font-weight: bold; text-shadow: 0 0 8px var(--neon-pink);">瘋狂 Shake 你的理智線中...</p>
+    </div>
+
+    <div id="result-page" class="hidden">
+        <h1>🍹 你的專屬特調</h1>
+        
+        <div class="cocktail-display">
+            <img id="drink-image" class="cocktail-img" src="" alt="調酒插圖">
+        </div>
+
+        <div id="result"></div>
+        <button class="btn" style="margin-top: 25px;" onclick="resetGame()">再點一杯</button>
+    </div>
+</div>
+
+<script>
+    // 資料庫新增了 image 欄位，對應你的插圖檔名
+    const drinks = {
+        1: { name: "驚驚長島冰茶", image: "drink1.png", note: "基底是 50% 的心律不整與過度通氣。入口有股「我是不是做錯什麼」的酸澀感。", advice: "看到訊息請先去洗把臉，在心裡默唸三次：「我是來賺錢的，不是來當通靈少女的。」" },
+        2: { name: "白工馬丁尼", image: "drink2.png", note: "採用 100% 的無效溝通進行大力搖晃。嚐起來有種白費力氣的空虛感，略帶一點「算了隨便你」的甘甜。", advice: "這杯酒告訴我們，主管的腦迴路很難懂。今晚宜怒吃炸雞把熱量補回來，稿子可以白做，胃袋絕對不能空著。" },
+        3: { name: "降火氣莫希托", image: "drink3.png", note: "加入了大量的薄荷試圖幫你降火，但依然掩蓋不住裡面高達 80% 的「乾我屁事」。", advice: "職場不是學校，我們沒有義務幫別人補習。明天優雅地把鍋端回去，口頭禪改成：『這部分可能要麻煩你確認喔～』" },
+        4: { name: "望梅止渴威士忌", image: "drink4.png", note: "使用高年份的「共識」與「滾動式修正」進行陳釀。入口滿滿都是「雖然聽不懂但好像很厲害」的泡沫感。", advice: "開會的最高境界是「薪水照拿，靈魂在家」。下次開會請開啟自動點頭模式，大腦開始規劃假日去哪裡玩。" },
+        "default": { name: "人間蒸發 Shot", image: "drink_default.png", note: "濃度極高，成分是純度 99% 的眼神死與一滴點對週末的渴望。", advice: "你不是累，你是需要格式化。今晚下班後的任何工作訊息，一律視為冥婚紅包，看都不要看。" }
+    };
+
+    function mixCocktail() {
+        document.getElementById('game-page').classList.add('hidden');
+        document.getElementById('loading-page').classList.remove('hidden');
+
+        // 搖晃 1.5 秒後顯示結果
+        setTimeout(() => {
+            document.getElementById('loading-page').classList.add('hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+
+            const checkboxes = document.querySelectorAll('input[name="symptom"]:checked');
+            let selectedDrink = drinks["default"];
+
+            if (checkboxes.length > 0) {
+                const firstChoice = checkboxes[0].value;
+                selectedDrink = drinks[firstChoice];
+            }
+
+            // 1. 動態更換插圖路徑
+            document.getElementById('drink-image').src = selectedDrink.image;
+
+            // 2. 渲染文字
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="cocktail-title">🍸 酒名：${selectedDrink.name}</div>
+                <p style="margin: 8px 0;"><strong style="color: #f1f5f9;">📝 風味筆記：</strong><br><span style="color: #cbd5e1; font-size: 15px;">${selectedDrink.note}</span></p>
+                <p style="margin: 15px 0 0 0;"><strong style="color: #f1f5f9;">💡 今晚生存指南：</strong><br><span style="color: #cbd5e1; font-size: 15px;">${selectedDrink.advice}</span></p>
+            `;
+        }, 1500);
+    }
+
+    function resetGame() {
+        const checkboxes = document.querySelectorAll('input[name="symptom"]');
+        checkboxes.forEach(cb => cb.checked = false);
+        
+        document.getElementById('result-page').classList.add('hidden');
+        document.getElementById('game-page').classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
